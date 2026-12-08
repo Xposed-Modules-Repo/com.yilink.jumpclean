@@ -39,11 +39,13 @@
 | **实验功能** | 平滑个人主页刷新（抑制切到「我的」时模块闪烁） |
 
 ## 兼容性
+- **适配版本**：v3.5.0 及以上（理论兼容后续更新）
+- **系统要求**：Android 7.0+（API 24+）
+- **框架要求**：支持 libxposed API 102 的框架
 
-- **目标客户端**：Jump（包名 `com.vgjump.jump`）
-- **适配版本**：基于运行时特征动态探测，支持 Jump v3.5.0 ～ 最新版（理论兼容后续更新）
-- **系统要求**：Android 7.0（API 24）及以上
-- **支持框架**：LSPosed 等支持 Xposed API 102 的框架
+
+
+
 
 ## 安装使用
 
@@ -52,24 +54,24 @@
 3. 强制停止 Jump 客户端并重新打开。
 4. 在客户端「我的」->「设置」进入模块设置，或长按底部「我的」图标呼出。
 
-## 架构结构
-
+## 项目结构
 ```text
 app/src/main/java/com/yilink/jumpclean/
-├── MainHook.kt                  # 模块入口：单主进程过滤 / 生命周期分发 / 动态探针
-├── SettingsActivity.kt          # 专属页面：激活检测 / 版本标识 / 双路径指引
+├── MainHook.kt                 # 模块入口，进程过滤与 Hook 分发
+├── SettingsActivity.kt         # 独立入口页（激活检测与指引）
 ├── constants/
-│   └── JumpConstants.kt         # 配置常量：SharedPreferences 键名 / 默认值 / 宿主特征
-├── hooks/                       # 核心拦截与净化引擎
-│   ├── JumpHooks.kt             #   基础调度：广告拦截与通用 Hook 分发
-│   ├── FeedHooks.kt             #   动态流引擎：双列适配 / 实时折叠与还原 / 流畅度优化
-│   └── ViewCleanHooks.kt        #   控件净化：游戏折扣页净化 / 通知拦截 / 网络层阻断
-└── ui/                          # 宿主内嵌设置交互组件
-    ├── SettingsDialog.kt        #   主设置面板：免重启实时切换 / 打工终端结算
-    ├── KeywordDialog.kt         #   关键词过滤：仅推荐流与全局双模式 / 多行自适应
-    ├── LogDialog.kt             #   诊断日志：200 行运行日志持久化 / 错误高亮 / 异常防抖
-    ├── EasterEggDialog.kt       #   实验性大饼：特性交互与彩蛋触发器
-    └── IconPickerDialog.kt      #   图标选择器：内置 21 款主题图标自由切换
+│   └── JumpConstants.kt        # 配置键名与常量定义
+├── hooks/                      # Hook 实现
+│   ├── JumpHooks.kt            # 广告拦截与通用 Hook
+│   ├── FeedHooks.kt            # 动态流过滤与折叠
+│   └── ViewCleanHooks.kt       # 控件净化、通知与网络层拦截
+└── ui/                         # 宿主内嵌弹窗
+    ├── SettingsDialog.kt       # 主设置面板 / 打工终端结算
+    ├── KeywordDialog.kt        # 关键词屏蔽设置
+    ├── LogDialog.kt            # 运行日志查看
+    ├── EasterEggDialog.kt      # 彩蛋与实验性功能
+    └── IconPickerDialog.kt     # 图标切换
+
 ```
 ## 鸣谢
 
