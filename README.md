@@ -50,10 +50,10 @@
 
 ## 安装使用
 
-1. 从 [Releases](https://github.com/Yilink1/JumpClean/releases) 页面下载并安装最新版 APK。
-2. 在 LSPosed 管理器中启用 JumpClean，并将作用域勾选为 **Jump**。
-3. 强制停止 Jump 客户端并重新打开。
-4. 在客户端「我的」->「设置」进入模块设置，或长按底部「我的」图标呼出。
+1. 从 [Releases](https://github.com/Yilink1/JumpClean/releases) 页面下载并安装最新版 APK
+2. 在 LSPosed 管理器中启用 JumpClean，并将作用域勾选为 **Jump**
+3. 强制停止 Jump 客户端并重新打开
+4. 在客户端「我的」->「设置」进入模块设置，或长按底部「我的」图标呼出
 
 ## 项目结构
 ```text
@@ -81,7 +81,7 @@ app/src/main/java/com/yilink/jumpclean/
 
 ## 开源协议
 
-本项目采用 [GNU General Public License v3.0](LICENSE) 协议开源。
+本项目采用 [GNU General Public License v3.0](LICENSE) 协议开源
 
 ## 免责声明
 
